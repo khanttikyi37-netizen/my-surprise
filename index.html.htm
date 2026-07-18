@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Monthsary 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Global Styles & Flower Garden Theme */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            /* Beautiful floral garden background */
+            background: linear-gradient(rgba(255, 235, 240, 0.8), rgba(255, 224, 230, 0.8)), 
+                        url('https://images.unsplash.com/photo-1490750967868-8f514d0f0bf6?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            color: #4a2c3a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h1, h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #c85a71;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.7);
+            margin-bottom: 20px;
+        }
+
+        h1 { font-size: 3.5rem; text-align: center; }
+        h2 { font-size: 3rem; text-align: center; }
+
+        /* Slide Container */
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        /* Glassmorphism Cards for content */
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(200, 90, 113, 0.2);
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Buttons */
+        button {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 600;
+            font-size: 1.2rem;
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 154, 158, 0.5);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 154, 158, 0.8);
+        }
+
+        /* Passkey Input */
+        input[type="password"] {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.5rem;
+            padding: 15px;
+            border: 2px solid #ffb6c1;
+            border-radius: 15px;
+            outline: none;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            color: #c85a71;
+            letter-spacing: 5px;
+            margin-bottom: 20px;
+        }
+
+        input[type="password"]:focus {
+            border-color: #c85a71;
+            box-shadow: 0 0 10px rgba(200, 90, 113, 0.3);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        /* Photo Album Styles */
+        .photo-gallery {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .polaroid {
+            background: white;
+            padding: 10px 10px 30px 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transform: rotate(-3deg);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:nth-child(even) { transform: rotate(4deg); }
+        .polaroid:hover { transform: scale(1.1) rotate(0deg); z-index: 10; }
+        .polaroid img { width: 200px; height: 200px; object-fit: cover; }
+
+        /* Poem & Text */
+        .poem-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Back Button */
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 1rem;
+            padding: 8px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            color: #c85a71;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Slide 1: Opening Page -->
+    <div id="slide1" class="slide active">
+        <h1>Happy Monthsary,<br>Happy Eaint Eaint with Khant Khant for 1 month. 🌸</h1>
+        <button onclick="goToSlide('slide2')">
+            <span style="font-size: 1.5rem; vertical-align: middle;">🐈🧸</span> Enter
+        </button>
+    </div>
+
+    <!-- Slide 2: Passkey Page -->
+    <div id="slide2" class="slide">
+        <div class="card">
+            <h2>Umm, Who knows our anni?</h2>
+            <p>Please enter our special date to unlock the love.</p>
+            <input type="password" id="passkey" placeholder="•••••••">
+            <br>
+            <button onclick="checkPasskey()">Unlock 🔓</button>
+            <p id="error-msg" style="color: red; display: none; margin-top: 10px;">Incorrect passkey, try again my love!</p>
+        </div>
+    </div>
+
+    <!-- Slide 3: The 4 Options Menu -->
+    <div id="slide3" class="slide">
+        <div class="card">
+            <h2>Memories</h2>
+            <div class="menu-grid">
+                <button onclick="goToSlide('slide-photos')">Images of Eaint and KTk</button>
+                <button onclick="goToSlide('slide-poem')"> Sound From KTK Heart.</button>
+                <button onclick="goToSlide('slide-song')"> Song Of KTK</button>
+                <button onclick="goToSlide('slide-message')">💌 Special Message</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4A: Photos -->
+    <div id="slide-photos" class="slide">
+        <button class="back-btn" onclick="goToSlide('slide3')">⬅ Back to Menu</button>
+        <h2>1 month since that day</h2>
+        <div class="photo-gallery">
+            <!-- Replace the src links with your actual photo URLs -->
+            <div class="polaroid">
+                <img src="photo1.jpg" alt="Us 1">
+                <p style="text-align:center; font-family:'Dancing Script'; font-size:1.5rem; margin-top:10px;">My favorite smile</p>
+            </div>
+            <div class="polaroid">
+                <img src="photo2.jpg" alt="Us 2">
+                <p style="text-align:center; font-family:'Dancing Script'; font-size:1.5rem; margin-top:10px;">Perfect day</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 4B: Poem -->
+    <div id="slide-poem" class="slide">
+        <button class="back-btn" onclick="goToSlide('slide3')">⬅ Back to Menu</button>
+        <div class="card">
+            <h2></h2>
+            <p class="poem-text">
+                I'll love you till the stars burn out,,<br>
+                Through every silence, scream, and shout.<br>
+                No end, no edge, no final line<br>
+                In every life, you'll be mine.<br><br>
+                Khant Khant loves Eaint Eaint ,<br>
+                Eaint Eaint loves Khant Khant, exactly what I want.
+            </p>
+        </div>
+    </div>
+
+    <!-- Slide 4C: Song -->
+    <div id="slide-song" class="slide">
+        <button class="back-btn" onclick="goToSlide('slide3')">⬅ Back to Menu</button>
+        <div class="card">
+            <h2> You forced me to sing</h2>
+            <p>A lyrics reminds me of you.</p>
+            <!-- You can add your own mp3 link in the src attribute -->
+            <audio controls style="margin-top: 20px; outline: none;">
+                <source src="song.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <!-- Slide 4D: Message -->
+    <div id="slide-message" class="slide">
+        <button class="back-btn" onclick="goToSlide('slide3')">⬅ Back to Menu</button>
+        <div class="card">
+            <h2>A Special Message 💌</h2>
+            <p style="font-size: 1.2rem; line-height: 1.6;">
+                ကျွန်တော့်ဘဝရဲ့ မီးအိမ်ရှင်လေးအဖြစ်ရှိလာခဲ့ပေးလို့ ကျေးဇူးအများကြီးတင်ပါတယ်။ 
+                ကျွန်တော် အိမ့်သွဲ့ ကို မနက်ဖြန်ရှိနေသ၍ အမြဲချစ်နေမှာပါ၊
+                အိမ့်သွဲ့နဲ့ တူတူ ဘဝရဲ့အခက်အခဲတွေကို ဖေးမကူညီပြီး
+                အတူပျော်ရွှင်စွာ ဖြတ်သန်းသွားချင်ပါတယ်။
+                Think I gonna love you till I die. <br><br>
+                <strong>I love you!</strong>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Function to transition between slides smoothly
+        function goToSlide(slideId) {
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide');
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            // Show the target slide
+            const target = document.getElementById(slideId);
+            target.classList.add('active');
+        }
+
+        // Passkey Check Logic
+        function checkPasskey() {
+            const input = document.getElementById('passkey').value;
+            const errorMsg = document.getElementById('error-msg');
+            
+            // The secret password you requested
+            if(input === "1562026") {
+                errorMsg.style.display = "none";
+                document.getElementById('passkey').value = ""; // clear input
+                goToSlide('slide3'); // Move to the 4 options menu
+            } else {
+                errorMsg.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
